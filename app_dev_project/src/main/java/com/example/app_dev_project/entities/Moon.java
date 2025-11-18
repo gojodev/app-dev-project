@@ -18,7 +18,7 @@ public class Moon {
     private int moonDiameter;
     private int moonOrbitalPeriod;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="planet_id")
     private Planet planet;
 }

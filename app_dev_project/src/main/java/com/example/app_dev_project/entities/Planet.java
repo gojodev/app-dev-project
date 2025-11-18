@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Data
@@ -20,6 +22,6 @@ public class Planet {
     private int planetMass;
     private int planetOrbitalPeriod;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    private Moon moon;
+    @OneToMany(mappedBy = "moon",  fetch = FetchType.LAZY)
+    private List<Moon> moons;
 }
