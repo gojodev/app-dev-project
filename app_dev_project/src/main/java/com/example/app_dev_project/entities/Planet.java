@@ -22,6 +22,6 @@ public class Planet {
     private int planetMass;
     private int planetOrbitalPeriod;
 
-    @OneToMany(mappedBy = "moon",  fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "planet",  fetch = FetchType.LAZY)
     private List<Moon> moons;
 }

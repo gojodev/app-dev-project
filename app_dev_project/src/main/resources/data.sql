@@ -1,11 +1,22 @@
-INSERT INTO cartoons (cartoon_name, first_appearance_year, studio_name)
-VALUES ('SpongeBob SquarePants', 1999, 'Nickelodeon Animation Studio'),
-       ('Pikachu', 1996, 'OLM, Inc.'),
-       ('Dora the Explorer', 2000, 'Nickelodeon Animation Studio'),
-       ('Pac-Man', 1980, 'Hanna-Barbera Productions'),
-       ('Teenage Mutant Ninja Turtles', 1987, 'Murakami-Wolf-Swenson / Toei Animation'),
-       ('Inspector Gadget', 1983, 'DIC Audiovisuel / Nelvana'),
-       ('He-Man', 1983, 'Filmation'),
-       ('ThunderCats', 1985, 'Rankin/Bass Productions / Pacific Animation'),
-       ('Care Bears', 1985, 'Nelvana'),
-       ('Transformers', 1984, 'Sunbow Productions / Toei Animation');
+INSERT INTO planets (planet_name, planet_type, planet_radius, planet_mass, planet_orbital_period)
+VALUES
+    ('Earth', 'Terrestrial', 6371, 5972, 365),
+    ('Mars', 'Terrestrial', 3390, 641, 687),
+    ('Jupiter', 'Gas Giant', 69911, 1898000, 4333);
+
+INSERT INTO moons (moon_name, moon_diameter, moon_orbital_period, planet_id) -- Earth
+VALUES
+    ('Moon', 3474, 27, 1);
+
+INSERT INTO moons (moon_name, moon_diameter, moon_orbital_period, planet_id) -- Mars
+VALUES
+    ('Phobos', 22, 0, 2),
+    ('Deimos', 12, 1, 2);
+
+INSERT INTO moons (moon_name, moon_diameter, moon_orbital_period, planet_id) -- Jupiter
+VALUES
+    ('Io', 3643, 2, 3),
+    ('Europa', 3122, 4, 3),
+    ('Ganymede', 5268, 7, 3),
+    ('Callisto', 4821, 17, 3),
+    ('Amalthea', 250, 0, 3);
