@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 
 public interface PlanetService {
@@ -16,11 +17,8 @@ public interface PlanetService {
     //• Retrieve planets based on their type (e.g., gas giant, terrestrial).
     //• Retrieve specific fields of a planet (e.g., only name and mass_kg for use in other parts of the application).
 
-    void save(PlanetDTO planet);
     List<PlanetDTO> findAll();
-    PlanetDTO findOne(Integer id);
-    void update(PlanetDTO planet);
-    void deleteById(Integer id);
+    Optional<PlanetDTO> findById(int id);
+    void deleteById(int id);
     List<PlanetDTO> findByType(String type);
-
 }

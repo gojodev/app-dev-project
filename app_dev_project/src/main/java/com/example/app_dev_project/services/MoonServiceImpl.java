@@ -16,7 +16,6 @@ import java.util.Optional;
 @AllArgsConstructor
 public class MoonServiceImpl implements MoonService {
     private MoonRepository moonRepository;
-    private PlanetRepository planetRepository;
 
     @Override
     public List<MoonDTO> findAll() {
