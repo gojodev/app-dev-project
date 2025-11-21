@@ -2,21 +2,23 @@ package com.example.app_dev_project.services;
 
 import com.example.app_dev_project.dtos.Mappers;
 import com.example.app_dev_project.dtos.MoonDTO;
+import com.example.app_dev_project.entities.Moon;
+import com.example.app_dev_project.exceptions.NotFoundException;
 import com.example.app_dev_project.repositories.MoonRepository;
+import com.example.app_dev_project.repositories.PlanetRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @AllArgsConstructor
 public class MoonServiceImpl implements MoonService {
     private MoonRepository moonRepository;
+    private PlanetRepository planetRepository;
 
-    public void addMoon(MoonDTO moon) {
-
-    }
-
+    @Override
     public List<MoonDTO> findAll() {
         return moonRepository
                 .findAll()
@@ -25,19 +27,34 @@ public class MoonServiceImpl implements MoonService {
                 .toList();
     }
 
-    public MoonDTO findMoonById(Integer id) {
-        return null;
+    @Override
+    public Optional<MoonDTO> findById(int id) {
+        return moonRepository
+                .findMoonByMoonId(id)
+                .map(Mappers::mapMoonToMoonDTO);
     }
 
-    public void deleteMoonById(Integer id) {
-
+    @Override
+    public void deleteById(int id) {
+        int deleted = moonRepository.deleteById(id);
+        if (deleted == 0) {
+            throw new NotFoundException("Moon with id " + id + " was not found");
+        }
     }
 
-    public List<MoonDTO> findAllMoonsByPlanet(String planet) {
-        return List.of();
+    @Override
+    public List<MoonDTO> findAllByPlanetName(String name) {
+        return moonRepository
+                .findByPlanet_PlanetNameIgnoreCase(name)
+                .stream()
+                .map(Mappers::mapMoonToMoonDTO)
+                .toList();
     }
 
-    public int countAllMoonsByPlanet(String planet) {
-        return 0;
+    @Override
+    public int countByPlanetName(String name) {
+        return moonRepository.findByPlanet_PlanetNameIgnoreCase(name).size();
     }
+
+
 }
