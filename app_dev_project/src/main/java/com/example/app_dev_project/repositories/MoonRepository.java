@@ -9,10 +9,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface MoonRepository extends JpaRepository<Moon,Integer> {
-    Optional<Moon> findMoonByMoonId(int moonId);
 
     @Transactional
     @Modifying

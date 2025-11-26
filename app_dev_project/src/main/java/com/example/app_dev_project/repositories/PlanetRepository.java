@@ -8,12 +8,8 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface PlanetRepository extends JpaRepository<Planet,Integer> {
-
-    Optional<Planet> findPlanetByPlanetId(int id);
-
     @Transactional
     @Modifying
     @Query("DELETE FROM Planet p WHERE p.planetId = :id")

@@ -1,36 +1,33 @@
 package com.example.app_dev_project.controller;
 
-import com.example.app_dev_project.dtos.MoonDTO;
-import com.example.app_dev_project.dtos.PlanetDTO;
+import com.example.app_dev_project.dtos.*;
+import com.example.app_dev_project.entities.Moon;
+import com.example.app_dev_project.entities.Planet;
 import com.example.app_dev_project.services.MoonService;
 import com.example.app_dev_project.services.PlanetService;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-import java.util.Optional;
+
 
 @RestController
 @RequestMapping("/api")
 @AllArgsConstructor
 public class RestControls {
-    //• Add a new moon to the database, ensuring the planet exists
-    //• Retrieve a list of all moons. -                                                     findAllMoons()
-    //• Retrieve a moon by its unique ID. -                                                 getMoonById()
-    //• Remove a moon from the database by its unique ID. -                                 deleteMoonById()
-    //• List moons by planet name (i.e., retrieve all moons for a specific planet).         findAllMoonsByPlanetName()
-    //• Count the number of moons for a specific planet.                                    countAllMoonsByPlanetName()
-    //• Add a new planet to the database.
-    //• Retrieve all planets.                                                               findAllPlanets()
-    //• Retrieve a planet by its unique ID.                                                 getPlanetById()
-    //• Update the details of an existing planet (e.g., change its mass).
-    //• Remove a planet from the database by its unique ID.                                 deletePlanetById()
-    //• Retrieve planets based on their type (e.g., gas giant, terrestrial).                findAllPlanetsByType
-    //• Retrieve specific fields of a planet
-
     private MoonService moonService;
     private PlanetService planetService;
+
+    @PostMapping("/moons/create")
+    @ResponseStatus(HttpStatus.CREATED)
+    MoonDTO createMoon( @RequestBody MoonCreateDTO moonDTO){
+        PlanetDTO planetDTO = planetService.findById(moonDTO.planetId());
+        Planet planet = Mappers.mapPlanetDtoToPlanet(planetDTO);
+        Moon newMoon = Mappers.mapMoonCreateDTOtoMoon(moonDTO,planet);
+        newMoon = moonService.save(newMoon);
+        return Mappers.mapMoonToMoonDTO(newMoon);
+    }
 
     @GetMapping("/moons")
     List<MoonDTO> findAllMoons() {
@@ -38,7 +35,7 @@ public class RestControls {
     }
 
     @GetMapping("/moons/{id}")
-    Optional<MoonDTO> getMoonById(@PathVariable int id) {
+    MoonDTO getMoonById(@PathVariable int id) {
         return moonService.findById(id);
     }
 
@@ -58,14 +55,29 @@ public class RestControls {
         return moonService.countByPlanetName(planetName);
     }
 
+    @PostMapping("planets/create")
+    @ResponseStatus(HttpStatus.CREATED)
+    PlanetDTO createPlanet(@Valid @RequestBody PlanetCreateDTO planetCreateDTO) {
+        Planet newPlanet = Mappers.mapPlanetCreateDtoToPlanet(planetCreateDTO);
+        newPlanet = planetService.save(newPlanet);
+        return Mappers.mapPlanetToPlanetDTONoPlanet(newPlanet);
+    }
+
     @GetMapping("/planets")
     List<PlanetDTO> findAllPlanets() {
         return planetService.findAll();
     }
 
     @GetMapping("/planets/{id}")
-    Optional<PlanetDTO> getPlanetById(@PathVariable int id) {
+    PlanetDTO getPlanetById(@PathVariable int id) {
         return planetService.findById(id);
+    }
+
+    @PatchMapping("/planets/update/{id}/{radius}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void updatePlanetRadiusById(@PathVariable int id, @PathVariable int radius) {
+        // could let this return Planet but idgaf
+        planetService.updateRadius(id, radius);
     }
 
     @DeleteMapping("/planets/{id}")
@@ -77,6 +89,11 @@ public class RestControls {
     @GetMapping("/planets/type/{type}")
     List<PlanetDTO> findAllPlanetsByType(@PathVariable String type) {
         return planetService.findByType(type);
+    }
+
+    @GetMapping("/planets/fields/{id}")
+    PlanetNameAndMass findPlanetNameAndMassById(@PathVariable int id) {
+        return planetService.findNameAndMassById(id);
     }
 
 

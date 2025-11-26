@@ -27,6 +27,16 @@ public class Mappers {
         );
     }
 
+    public static Moon mapMoonCreateDTOtoMoon(MoonCreateDTO m, Planet planet){
+        return new Moon(
+                0,
+                m.name(),
+                m.radius(),
+                m.orbitalPeriod(),
+                planet
+        );
+    }
+
 
     public static MoonDTO mapMoonToMoonDTONoPlanet(Moon m){
         return new MoonDTO(
@@ -56,13 +66,46 @@ public class Mappers {
         );
     }
 
+    public static PlanetDTO mapPlanetToPlanetDTONoPlanet(Planet p){
+        return new PlanetDTO(
+                p.getPlanetId(),
+                p.getPlanetName(),
+                p.getPlanetType(),
+                p.getPlanetRadius(),
+                p.getPlanetMass(),
+                p.getPlanetOrbitalPeriod(),
+                null
+        );
+    }
 
+    public static Planet mapPlanetDtoToPlanet(PlanetDTO p){
+        return new Planet(
+                p.planetId(),
+                p.name(),
+                p.type(),
+                p.radius(),
+                p.mass(),
+                p.orbitalPeriod(),
+                null
+        );
+    }
 
+    public static Planet mapPlanetCreateDtoToPlanet(PlanetCreateDTO p) {
+        return new Planet(
+                0,
+                p.name(),
+                p.type(),
+                p.radius(),
+                p.mass(),
+                p.orbitalPeriod(),
+                null
+        );
+    }
 
-
-
-
-
-
-
+    public static PlanetNameAndMass mapPlanetToPlanetNameAndMassDTO(Planet p){
+        return new PlanetNameAndMass(
+                p.getPlanetName(),
+                p.getPlanetMass()
+        );
+    }
 }
