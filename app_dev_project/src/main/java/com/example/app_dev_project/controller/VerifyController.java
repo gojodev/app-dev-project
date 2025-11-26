@@ -12,7 +12,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/debug")
 @AllArgsConstructor
-public class DebugController {
+public class VerifyController {
 
     private UserRepository userRepository;
     private PasswordEncoder passwordEncoder;
