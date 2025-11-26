@@ -1,24 +1,17 @@
 package com.example.app_dev_project.services;
 
 import com.example.app_dev_project.dtos.PlanetDTO;
-import lombok.AllArgsConstructor;
-import org.springframework.stereotype.Service;
-
+import com.example.app_dev_project.dtos.PlanetNameAndMass;
+import com.example.app_dev_project.entities.Planet;
 import java.util.List;
-import java.util.Optional;
 
 
 public interface PlanetService {
-    //• Add a new planet to the database.
-    //• Retrieve all planets.
-    //• Retrieve a planet by its unique ID.
-    //• Update the details of an existing planet (e.g., change its mass).
-    //• Remove a planet from the database by its unique ID.
-    //• Retrieve planets based on their type (e.g., gas giant, terrestrial).
-    //• Retrieve specific fields of a planet (e.g., only name and mass_kg for use in other parts of the application).
-
+    Planet save(Planet planet);
     List<PlanetDTO> findAll();
-    Optional<PlanetDTO> findById(int id);
+    PlanetDTO findById(int id);
+    void updateRadius(int id, int radius);
     void deleteById(int id);
     List<PlanetDTO> findByType(String type);
+    PlanetNameAndMass findNameAndMassById(int id);
 }

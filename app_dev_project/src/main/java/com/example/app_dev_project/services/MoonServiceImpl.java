@@ -5,17 +5,19 @@ import com.example.app_dev_project.dtos.MoonDTO;
 import com.example.app_dev_project.entities.Moon;
 import com.example.app_dev_project.exceptions.NotFoundException;
 import com.example.app_dev_project.repositories.MoonRepository;
-import com.example.app_dev_project.repositories.PlanetRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @AllArgsConstructor
 public class MoonServiceImpl implements MoonService {
     private MoonRepository moonRepository;
+
+    @Override
+    public Moon save(Moon moon) {
+        return moonRepository.save(moon);
+    }
 
     @Override
     public List<MoonDTO> findAll() {
@@ -27,10 +29,11 @@ public class MoonServiceImpl implements MoonService {
     }
 
     @Override
-    public Optional<MoonDTO> findById(int id) {
-        return moonRepository
-                .findMoonByMoonId(id)
-                .map(Mappers::mapMoonToMoonDTO);
+    public MoonDTO findById(int id) {
+        Moon moon = moonRepository
+                .findById(id)
+                .orElseThrow(() -> new NotFoundException("Moon with id " + id + " was not found"));
+        return Mappers.mapMoonToMoonDTO(moon);
     }
 
     @Override
