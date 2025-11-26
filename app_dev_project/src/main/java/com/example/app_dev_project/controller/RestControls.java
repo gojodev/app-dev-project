@@ -1,124 +1,101 @@
 package com.example.app_dev_project.controller;
 
+import com.example.app_dev_project.dtos.*;
 import com.example.app_dev_project.entities.Moon;
 import com.example.app_dev_project.entities.Planet;
-import com.example.app_dev_project.entities.User;
-import com.example.app_dev_project.service.MoonService;
-import com.example.app_dev_project.service.PlanetService;
-import com.example.app_dev_project.service.UserService;
-import lombok.RequiredArgsConstructor;
+import com.example.app_dev_project.services.MoonService;
+import com.example.app_dev_project.services.PlanetService;
+import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
+
 
 @RestController
 @RequestMapping("/api")
-@RequiredArgsConstructor
+@AllArgsConstructor
 public class RestControls {
+    private MoonService moonService;
+    private PlanetService planetService;
 
-    private final PlanetService planetService;
-    private final MoonService moonService;
-    private final UserService userService;
-
-    // ========== Planet Endpoints ==========
-
-    @GetMapping("/planets")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF', 'STUDENT')")
-    public ResponseEntity<List<Planet>> getAllPlanets() {
-        return ResponseEntity.ok(planetService.getAllPlanets());
+    @PostMapping("/moons/create")
+    @ResponseStatus(HttpStatus.CREATED)
+    MoonDTO createMoon( @RequestBody MoonCreateDTO moonDTO){
+        PlanetDTO planetDTO = planetService.findById(moonDTO.planetId());
+        Planet planet = Mappers.mapPlanetDtoToPlanet(planetDTO);
+        Moon newMoon = Mappers.mapMoonCreateDTOtoMoon(moonDTO,planet);
+        newMoon = moonService.save(newMoon);
+        return Mappers.mapMoonToMoonDTO(newMoon);
     }
-
-    @GetMapping("/planets/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF', 'STUDENT')")
-    public ResponseEntity<Planet> getPlanetById(@PathVariable Integer id) {
-        return ResponseEntity.ok(planetService.getPlanetById(id));
-    }
-
-    @PostMapping("/planets")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Planet> createPlanet(@RequestBody Planet planet) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(planetService.createPlanet(planet));
-    }
-
-    @PutMapping("/planets/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Planet> updatePlanet(@PathVariable Integer id, @RequestBody Planet planet) {
-        return ResponseEntity.ok(planetService.updatePlanet(id, planet));
-    }
-
-    @DeleteMapping("/planets/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Void> deletePlanet(@PathVariable Integer id) {
-        planetService.deletePlanet(id);
-        return ResponseEntity.noContent().build();
-    }
-
-    // ========== Moon Endpoints ==========
 
     @GetMapping("/moons")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF', 'STUDENT')")
-    public ResponseEntity<List<Moon>> getAllMoons() {
-        return ResponseEntity.ok(moonService.getAllMoons());
+    List<MoonDTO> findAllMoons() {
+        return moonService.findAll();
     }
 
     @GetMapping("/moons/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF', 'STUDENT')")
-    public ResponseEntity<Moon> getMoonById(@PathVariable Integer id) {
-        return ResponseEntity.ok(moonService.getMoonById(id));
-    }
-
-    @PostMapping("/moons")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Moon> createMoon(@RequestBody Moon moon) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(moonService.createMoon(moon));
-    }
-
-    @PutMapping("/moons/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Moon> updateMoon(@PathVariable Integer id, @RequestBody Moon moon) {
-        return ResponseEntity.ok(moonService.updateMoon(id, moon));
+    MoonDTO getMoonById(@PathVariable int id) {
+        return moonService.findById(id);
     }
 
     @DeleteMapping("/moons/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'STAFF')")
-    public ResponseEntity<Void> deleteMoon(@PathVariable Integer id) {
-        moonService.deleteMoon(id);
-        return ResponseEntity.noContent().build();
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deleteMoonById(@PathVariable int id) {
+        moonService.deleteById(id);
     }
 
-    // ========== User Management Endpoints (ADMIN only) ==========
-
-    @GetMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<User>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    @GetMapping("/moons/planet/{planetName}")
+    List<MoonDTO> findAllMoonsByPlanetName(@PathVariable String planetName) {
+        return moonService.findAllByPlanetName(planetName);
     }
 
-    @GetMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        return ResponseEntity.ok(userService.getUserById(id));
+    @GetMapping("/moons/planet/count/{planetName}")
+    int countAllMoonsByPlanetName(@PathVariable String planetName) {
+        return moonService.countByPlanetName(planetName);
     }
 
-    @PostMapping("/users")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
+    @PostMapping("planets/create")
+    @ResponseStatus(HttpStatus.CREATED)
+    PlanetDTO createPlanet(@Valid @RequestBody PlanetCreateDTO planetCreateDTO) {
+        Planet newPlanet = Mappers.mapPlanetCreateDtoToPlanet(planetCreateDTO);
+        newPlanet = planetService.save(newPlanet);
+        return Mappers.mapPlanetToPlanetDTONoPlanet(newPlanet);
     }
 
-    @PutMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<User> updateUser(@PathVariable Long id, @RequestBody User user) {
-        return ResponseEntity.ok(userService.updateUser(id, user));
+    @GetMapping("/planets")
+    List<PlanetDTO> findAllPlanets() {
+        return planetService.findAll();
     }
 
-    @DeleteMapping("/users/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> deleteUser(@PathVariable Long id) {
-        userService.deleteUser(id);
-        return ResponseEntity.noContent().build();
+    @GetMapping("/planets/{id}")
+    PlanetDTO getPlanetById(@PathVariable int id) {
+        return planetService.findById(id);
     }
+
+    @PatchMapping("/planets/update/{id}/{radius}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void updatePlanetRadiusById(@PathVariable int id, @PathVariable int radius) {
+        // could let this return Planet but idgaf
+        planetService.updateRadius(id, radius);
+    }
+
+    @DeleteMapping("/planets/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void deletePlanetById(@PathVariable int id) {
+        planetService.deleteById(id);
+    }
+
+    @GetMapping("/planets/type/{type}")
+    List<PlanetDTO> findAllPlanetsByType(@PathVariable String type) {
+        return planetService.findByType(type);
+    }
+
+    @GetMapping("/planets/fields/{id}")
+    PlanetNameAndMass findPlanetNameAndMassById(@PathVariable int id) {
+        return planetService.findNameAndMassById(id);
+    }
+
+
+
 }

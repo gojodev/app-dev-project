@@ -15,7 +15,7 @@ public class Moon {
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private int moonId;
     private String moonName;
-    private int moonDiameter;
+    private int moonRadius;
     private int moonOrbitalPeriod;
 
     @ManyToOne(fetch = FetchType.LAZY)
