@@ -8,6 +8,7 @@ import com.example.app_dev_project.services.PlanetService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
@@ -50,11 +51,13 @@ public class RestControls {
         return moonService.findAllByPlanetName(planetName);
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
     @GetMapping("/moons/planet/count/{planetName}")
     int countAllMoonsByPlanetName(@PathVariable String planetName) {
         return moonService.countByPlanetName(planetName);
     }
 
+    @PreAuthorize("hasAnyRole('STAFF', 'ADMIN')")
     @PostMapping("planets/create")
     @ResponseStatus(HttpStatus.CREATED)
     PlanetDTO createPlanet(@Valid @RequestBody PlanetCreateDTO planetCreateDTO) {
@@ -63,16 +66,19 @@ public class RestControls {
         return Mappers.mapPlanetToPlanetDTONoPlanet(newPlanet);
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
     @GetMapping("/planets")
     List<PlanetDTO> findAllPlanets() {
         return planetService.findAll();
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
     @GetMapping("/planets/{id}")
     PlanetDTO getPlanetById(@PathVariable int id) {
         return planetService.findById(id);
     }
 
+    @PreAuthorize("hasAnyRole('STAFF', 'ADMIN')")
     @PatchMapping("/planets/update/{id}/{radius}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void updatePlanetRadiusById(@PathVariable int id, @PathVariable int radius) {
@@ -80,17 +86,20 @@ public class RestControls {
         planetService.updateRadius(id, radius);
     }
 
+    @PreAuthorize("hasAnyRole('STAFF', 'ADMIN')")
     @DeleteMapping("/planets/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deletePlanetById(@PathVariable int id) {
         planetService.deleteById(id);
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
     @GetMapping("/planets/type/{type}")
     List<PlanetDTO> findAllPlanetsByType(@PathVariable String type) {
         return planetService.findByType(type);
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
     @GetMapping("/planets/fields/{id}")
     PlanetNameAndMass findPlanetNameAndMassById(@PathVariable int id) {
         return planetService.findNameAndMassById(id);

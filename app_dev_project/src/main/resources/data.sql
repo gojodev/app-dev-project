@@ -1,3 +1,13 @@
+-- Insert sample users (passwords are BCrypt hashed)
+-- admin / admin123
+-- staff / staff123
+-- student / student123
+INSERT INTO users (username, password, role, enabled)
+VALUES
+    ('admin', '$2b$10$BMi0QQHZZEeZU9huSBgde.iiLHvItHdTByJcSH6Fp3c1F7RxqCXky', 'ADMIN', TRUE),
+    ('staff', '$2b$10$GxEa9Z.m0PtgU7vEYtWEquTEMJs2ZRGyvWPLAGR.Mpdxv7UNJ4LPi', 'STAFF', TRUE),
+    ('student', '$2b$10$R30sKM/6jJmjriHWerr2qewmjzNdAzoSzPvw.iQfrcIfnljp52a2S', 'STUDENT', TRUE);
+
 INSERT INTO planets (planet_name, planet_type, planet_radius, planet_mass, planet_orbital_period)
 VALUES
     ('Earth', 'Terrestrial', 6371, 5972, 365),
