@@ -19,6 +19,15 @@
             </PendingDiffInfo>
           </value>
         </entry>
+        <entry key="$PROJECT_DIR$/app_dev_project/src/main/resources/application.properties">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/app_dev_project/src/main/resources/application.properties" />
+              <option name="originalContent" value="spring.application.name=app_dev_project&#10;logging.level.root=info&#10;spring.h2.console.path=/h2-console&#10;spring.h2.console.enabled=true&#10;spring.main.banner-mode=off&#10;logging.level.sql=info&#10;spring.datasource.generate-unique-name=false&#10;spring.mvc.pathmatch.matching-strategy=path_pattern_parser&#10;spring.jpa.generate-ddl=true&#10;# if you find anything null, do not include it&#10;spring.jackson.default-property-inclusion=non_null&#10;# Important: Disable Hibernate auto DDL&#10;spring.jpa.hibernate.ddl-auto=none&#10;# Enable schema.sql and data.sql execution&#10;spring.sql.init.mode=always&#10;# Optional: Log the SQL being run&#10;spring.jpa.show-sql=true" />
+              <option name="updatedContent" value="spring.application.name=app_dev_project&#10;logging.level.root=info&#10;spring.h2.console.path=/h2-console&#10;spring.h2.console.enabled=true&#10;spring.main.banner-mode=off&#10;logging.level.sql=info&#10;spring.datasource.generate-unique-name=false&#10;spring.mvc.pathmatch.matching-strategy=path_pattern_parser&#10;spring.jpa.generate-ddl=true&#10;# if you find anything null, do not include it&#10;spring.jackson.default-property-inclusion=non_null&#10;# Important: Disable Hibernate auto DDL&#10;spring.jpa.hibernate.ddl-auto=none&#10;# Enable schema.sql and data.sql execution&#10;spring.sql.init.mode=always&#10;# Optional: Log the SQL being run&#10;spring.jpa.show-sql=true&#10;&#10;# Change server port to avoid conflicts&#10;server.port=8081" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
       </map>
     </option>
   </component>
