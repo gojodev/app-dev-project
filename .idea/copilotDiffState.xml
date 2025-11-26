@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/app_dev_project/src/main/java/com/example/app_dev_project/service/MoonService.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/app_dev_project/src/main/java/com/example/app_dev_project/service/MoonService.java" />
+              <option name="updatedContent" value="package com.example.app_dev_project.service;&#10;&#10;import com.example.app_dev_project.entities.Moon;&#10;import com.example.app_dev_project.exceptions.NotFoundException;&#10;import com.example.app_dev_project.repository.MoonRepository;&#10;import lombok.RequiredArgsConstructor;&#10;import org.springframework.stereotype.Service;&#10;&#10;import java.util.List;&#10;&#10;@Service&#10;@RequiredArgsConstructor&#10;public class MoonService {&#10;    &#10;    private final MoonRepository moonRepository;&#10;    &#10;    public List&lt;Moon&gt; getAllMoons() {&#10;        return moonRepository.findAll();&#10;    }&#10;    &#10;    public Moon getMoonById(Integer id) {&#10;        return moonRepository.findById(id)&#10;                .orElseThrow(() -&gt; new NotFoundException(&quot;Moon not found with id: &quot; + id));&#10;    }&#10;    &#10;    public Moon createMoon(Moon moon) {&#10;        return moonRepository.save(moon);&#10;    }&#10;    &#10;    public Moon updateMoon(Integer id, Moon moon) {&#10;        Moon existingMoon = getMoonById(id);&#10;        existingMoon.setMoonName(moon.getMoonName());&#10;        existingMoon.setMoonDiameter(moon.getMoonDiameter());&#10;        existingMoon.setMoonOrbitalPeriod(moon.getMoonOrbitalPeriod());&#10;        existingMoon.setPlanet(moon.getPlanet());&#10;        return moonRepository.save(existingMoon);&#10;    }&#10;    &#10;    public void deleteMoon(Integer id) {&#10;        Moon moon = getMoonById(id);&#10;        moonRepository.delete(moon);&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/app_dev_project/src/main/java/com/example/app_dev_project/service/PlanetService.java">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/app_dev_project/src/main/java/com/example/app_dev_project/service/PlanetService.java" />
+              <option name="updatedContent" value="package com.example.app_dev_project.service;&#10;&#10;import com.example.app_dev_project.entities.Planet;&#10;import com.example.app_dev_project.exceptions.NotFoundException;&#10;import com.example.app_dev_project.repository.PlanetRepository;&#10;import lombok.RequiredArgsConstructor;&#10;import org.springframework.stereotype.Service;&#10;&#10;import java.util.List;&#10;&#10;@Service&#10;@RequiredArgsConstructor&#10;public class PlanetService {&#10;    &#10;    private final PlanetRepository planetRepository;&#10;    &#10;    public List&lt;Planet&gt; getAllPlanets() {&#10;        return planetRepository.findAll();&#10;    }&#10;    &#10;    public Planet getPlanetById(Integer id) {&#10;        return planetRepository.findById(id)&#10;                .orElseThrow(() -&gt; new NotFoundException(&quot;Planet not found with id: &quot; + id));&#10;    }&#10;    &#10;    public Planet createPlanet(Planet planet) {&#10;        return planetRepository.save(planet);&#10;    }&#10;    &#10;    public Planet updatePlanet(Integer id, Planet planet) {&#10;        Planet existingPlanet = getPlanetById(id);&#10;        existingPlanet.setPlanetName(planet.getPlanetName());&#10;        existingPlanet.setPlanetType(planet.getPlanetType());&#10;        existingPlanet.setPlanetRadius(planet.getPlanetRadius());&#10;        existingPlanet.setPlanetMass(planet.getPlanetMass());&#10;        existingPlanet.setPlanetOrbitalPeriod(planet.getPlanetOrbitalPeriod());&#10;        return planetRepository.save(existingPlanet);&#10;    }&#10;    &#10;    public void deletePlanet(Integer id) {&#10;        Planet planet = getPlanetById(id);&#10;        planetRepository.delete(planet);&#10;    }&#10;}&#10;" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
