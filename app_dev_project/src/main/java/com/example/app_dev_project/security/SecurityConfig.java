@@ -36,7 +36,7 @@ public class SecurityConfig {
                         .requestMatchers("DELETE", "/api/planets/**", "/api/moons/**").hasAnyRole("STAFF", "ADMIN")
 
                         // ADMIN: Full access
-                        .requestMatchers("/api/users/**", "/graphql/**").hasRole("ADMIN")
+                        .requestMatchers("/api/users/**", "/graphql/**", "/verify/**").hasRole("ADMIN")
 
                         // All other requests require authentication
                         .anyRequest().authenticated()
