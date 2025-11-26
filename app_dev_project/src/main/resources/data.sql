@@ -4,9 +4,9 @@
 -- student / student123
 INSERT INTO users (username, password, role, enabled)
 VALUES
-    ('admin', '$2a$10$8ZqN/2X2hWVY3gXP7xJ5UOXPEjZhJqT9Y9T5pQxF9YxZJmVxZBz3e', 'ADMIN', TRUE),
-    ('staff', '$2a$10$2X3qJ1J.2R9V8xGJ0X.9qO3yY8W5Y4T8V7P9Z8Q1X2Y3R4S5T6U7V', 'STAFF', TRUE),
-    ('student', '$2a$10$3R4Y5T6U7V8W9X0Y1Z2A3B4C5D6E7F8G9H0I1J2K3L4M5N6O7P8Q9', 'STUDENT', TRUE);
+    ('admin', '$2b$10$BMi0QQHZZEeZU9huSBgde.iiLHvItHdTByJcSH6Fp3c1F7RxqCXky', 'ADMIN', TRUE),
+    ('staff', '$2b$10$GxEa9Z.m0PtgU7vEYtWEquTEMJs2ZRGyvWPLAGR.Mpdxv7UNJ4LPi', 'STAFF', TRUE),
+    ('student', '$2b$10$R30sKM/6jJmjriHWerr2qewmjzNdAzoSzPvw.iQfrcIfnljp52a2S', 'STUDENT', TRUE);
 
 INSERT INTO planets (planet_name, planet_type, planet_radius, planet_mass, planet_orbital_period)
 VALUES
