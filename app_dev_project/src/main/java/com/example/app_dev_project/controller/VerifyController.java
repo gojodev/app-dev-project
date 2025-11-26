@@ -5,6 +5,7 @@ import com.example.app_dev_project.repositories.UserRepository;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +22,7 @@ public class VerifyController {
     private UserRepository userRepository;
     private PasswordEncoder passwordEncoder;
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/test-password")
     public Map<String, Object> testPassword(
             @RequestParam @NotBlank @Size(min = 3, max = 50) String username,
@@ -43,6 +45,7 @@ public class VerifyController {
         return result;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/all-users")
     public Object getAllUsers() {
         return userRepository.findAll();
