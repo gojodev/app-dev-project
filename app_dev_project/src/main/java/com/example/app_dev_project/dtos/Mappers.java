@@ -3,6 +3,7 @@ package com.example.app_dev_project.dtos;
 
 import com.example.app_dev_project.entities.Moon;
 import com.example.app_dev_project.entities.Planet;
+import com.example.app_dev_project.entities.User;
 
 import java.util.List;
 
@@ -106,6 +107,26 @@ public class Mappers {
         return new PlanetNameAndMass(
                 p.getPlanetName(),
                 p.getPlanetMass()
+        );
+    }
+
+    public static UserDTO mapUserToUserDTO(User u){
+        return new UserDTO(
+                u.getUsername(),
+                u.getPassword(),
+                u.getRole(),
+                u.isEnabled()
+        );
+    }
+
+
+    public static User mapUserDtoToUser(UserDTO u) {
+        return new User(
+                0L,
+                u.username(),
+                u.password(),
+                u.role(),
+                u.enabled()
         );
     }
 }
