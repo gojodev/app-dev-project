@@ -1,0 +1,5 @@
+1. Read through all images and then do the functional requirements of tasks 1 - 4 and then give me a single .md file called "changes.md" that has to be saved into the root of the project which will show all of the changes you have done with one-liner explanations of what files you have created and why it all short and concise
+
+2. fix the error relating to graphQl as shown when in the terminal when it said:
+   Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'graphQlSource' defined in class path resource [org/springframework/boot/autoconfigure/graphql/GraphQlAutoConfiguration.class]: Failed to instantiate [org.springframework.graphql.execution.GraphQlSource]: Factory method 'graphQlSource' threw exception with message: Failed to parse schema resource: file [C:\Users\GojoDev\Desktop\Emmanuel K\college_stuff\app-dev-project\app_dev_project\target\classes\graphql\schema.graphqls]
+

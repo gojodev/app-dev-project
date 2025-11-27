@@ -24,6 +24,7 @@ This document outlines all changes made to implement the functional requirements
 ### `src/main/resources/graphql/schema.graphqls`
 - Defined GraphQL schema for User queries and mutations
 - ADMIN-only access for user management operations
+- **FIXED**: Corrected malformed type definitions (fields were outside type brackets)
 
 ---
 
