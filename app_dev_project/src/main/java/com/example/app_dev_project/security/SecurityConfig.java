@@ -1,9 +1,10 @@
 package com.example.app_dev_project.security;
 
-import com.example.app_dev_project.services.LoadUserDetailsServiceImpl;
-import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -14,42 +15,41 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
-@AllArgsConstructor
 public class SecurityConfig {
 
-    private LoadUserDetailsServiceImpl userDetailsService;
+    @Autowired
+    private CustomUserDetailsService customUserDetailsService;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        // Public endpoints
-                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html", "/swagger-resources/**", "/webjars/**", "/h2-console/**", "/actuator/**").permitAll()
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                // Public endpoints
+                .requestMatchers("/h2-console/**").permitAll()
+                .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
+                .requestMatchers("/actuator/**").permitAll()
 
-                        // Role-based URL security
-                        .requestMatchers("GET", "/api/planets/**", "/api/moons/**").hasAnyRole("STUDENT", "STAFF", "ADMIN")
+                // GraphQL endpoints - ADMIN only for mutations, all authenticated users for queries
+                .requestMatchers(HttpMethod.POST, "/graphql").authenticated()
 
-                        // STAFF: Can create, update, delete planets and moons
-                        .requestMatchers("POST", "/api/planets/**", "/api/moons/**").hasAnyRole("STAFF", "ADMIN")
-                        .requestMatchers("PATCH", "/api/planets/**", "/api/moons/**").hasAnyRole("STAFF", "ADMIN")
-                        .requestMatchers("PUT", "/api/planets/**", "/api/moons/**").hasAnyRole("STAFF", "ADMIN")
-                        .requestMatchers("DELETE", "/api/planets/**", "/api/moons/**").hasAnyRole("STAFF", "ADMIN")
+                // Planet endpoints with role-based access
+                .requestMatchers(HttpMethod.POST, "/api/planets").hasAnyRole("ADMIN", "STAFF")
+                .requestMatchers(HttpMethod.PUT, "/api/planets/**").hasAnyRole("ADMIN", "STAFF")
+                .requestMatchers(HttpMethod.DELETE, "/api/planets/**").hasAnyRole("ADMIN", "STAFF")
+                .requestMatchers(HttpMethod.GET, "/api/planets/**").hasAnyRole("ADMIN", "STAFF", "STUDENT")
 
-                        // ADMIN: Full access
-                        .requestMatchers("/api/users/**", "/graphql/**", "/verify/**").hasRole("ADMIN")
+                // Moon endpoints with role-based access
+                .requestMatchers(HttpMethod.POST, "/api/moons").hasAnyRole("ADMIN", "STAFF")
+                .requestMatchers(HttpMethod.DELETE, "/api/moons/**").hasAnyRole("ADMIN", "STAFF")
+                .requestMatchers(HttpMethod.GET, "/api/moons/**").hasAnyRole("ADMIN", "STAFF", "STUDENT")
 
-                        // All other requests require authentication
-                        .anyRequest().authenticated()
-                )
-                .httpBasic(basic -> {}) // Enable HTTP Basic Authentication
-                .formLogin(form -> form
-                        .permitAll()
-                        .defaultSuccessUrl("/swagger-ui/index.html", true)
-                )
-                .logout(logout -> logout.permitAll())
-                .userDetailsService(userDetailsService)
-                .headers(headers -> headers.frameOptions(frame -> frame.disable())); // Allow H2 console frames
+                // All other requests require authentication
+                .anyRequest().authenticated()
+            )
+            .httpBasic(Customizer.withDefaults())
+            .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
+            .userDetailsService(customUserDetailsService);
 
         return http.build();
     }

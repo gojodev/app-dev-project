@@ -1,111 +1,59 @@
 package com.example.app_dev_project.dtos;
 
-
 import com.example.app_dev_project.entities.Moon;
 import com.example.app_dev_project.entities.Planet;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Mappers {
 
-    public static MoonDTO mapMoonToMoonDTO(Moon m){
-        return new MoonDTO(
-                m.getMoonId(),
-                m.getMoonName(),
-                m.getMoonRadius(),
-                m.getMoonOrbitalPeriod(),
-                m.getPlanet() != null ?
-                new PlanetDTO(
-                        m.getPlanet().getPlanetId(),
-                        m.getPlanet().getPlanetName(),
-                        m.getPlanet().getPlanetType(),
-                        m.getPlanet().getPlanetRadius(),
-                        m.getPlanet().getPlanetMass(),
-                        m.getPlanet().getPlanetOrbitalPeriod(),
-                        null
-                ) : null
-        );
+    public static PlanetDTO toPlanetDTO(Planet planet) {
+        PlanetDTO dto = new PlanetDTO();
+        dto.setPlanetId(planet.getPlanetId());
+        dto.setName(planet.getName());
+        dto.setType(planet.getType());
+        dto.setRadiusKm(planet.getRadiusKm());
+        dto.setMassKg(planet.getMassKg());
+        dto.setOrbitalPeriodDays(planet.getOrbitalPeriodDays());
+        if (planet.getMoons() != null) {
+            dto.setMoons(planet.getMoons().stream()
+                    .map(Mappers::toMoonDTO)
+                    .collect(Collectors.toList()));
+        }
+        return dto;
     }
 
-    public static Moon mapMoonCreateDTOtoMoon(MoonCreateDTO m, Planet planet){
-        return new Moon(
-                0,
-                m.name(),
-                m.radius(),
-                m.orbitalPeriod(),
-                planet
-        );
+    public static Planet toPlanetEntity(PlanetCreateDTO dto) {
+        Planet planet = new Planet();
+        planet.setName(dto.getName());
+        planet.setType(dto.getType());
+        planet.setRadiusKm(dto.getRadiusKm());
+        planet.setMassKg(dto.getMassKg());
+        planet.setOrbitalPeriodDays(dto.getOrbitalPeriodDays());
+        return planet;
     }
 
-
-    public static MoonDTO mapMoonToMoonDTONoPlanet(Moon m){
-        return new MoonDTO(
-                m.getMoonId(),
-                m.getMoonName(),
-                m.getMoonRadius(),
-                m.getMoonOrbitalPeriod(),
-                null
-        );
+    public static MoonDTO toMoonDTO(Moon moon) {
+        MoonDTO dto = new MoonDTO();
+        dto.setMoonId(moon.getMoonId());
+        dto.setName(moon.getName());
+        dto.setDiameterKm(moon.getDiameterKm());
+        dto.setOrbitalPeriodDays(moon.getOrbitalPeriodDays());
+        if (moon.getPlanet() != null) {
+            dto.setPlanetId(moon.getPlanet().getPlanetId());
+            dto.setPlanetName(moon.getPlanet().getName());
+        }
+        return dto;
     }
 
-
-    public static PlanetDTO mapPlanetToPlanetDTO(Planet p){
-        List<MoonDTO> moonDTOs =
-                p.getMoons()
-                .stream()
-                .map(Mappers::mapMoonToMoonDTONoPlanet)
-                .toList();
-        return new PlanetDTO(
-                p.getPlanetId(),
-                p.getPlanetName(),
-                p.getPlanetType(),
-                p.getPlanetRadius(),
-                p.getPlanetMass(),
-                p.getPlanetOrbitalPeriod(),
-                moonDTOs
-        );
-    }
-
-    public static PlanetDTO mapPlanetToPlanetDTONoPlanet(Planet p){
-        return new PlanetDTO(
-                p.getPlanetId(),
-                p.getPlanetName(),
-                p.getPlanetType(),
-                p.getPlanetRadius(),
-                p.getPlanetMass(),
-                p.getPlanetOrbitalPeriod(),
-                null
-        );
-    }
-
-    public static Planet mapPlanetDtoToPlanet(PlanetDTO p){
-        return new Planet(
-                p.planetId(),
-                p.name(),
-                p.type(),
-                p.radius(),
-                p.mass(),
-                p.orbitalPeriod(),
-                null
-        );
-    }
-
-    public static Planet mapPlanetCreateDtoToPlanet(PlanetCreateDTO p) {
-        return new Planet(
-                0,
-                p.name(),
-                p.type(),
-                p.radius(),
-                p.mass(),
-                p.orbitalPeriod(),
-                null
-        );
-    }
-
-    public static PlanetNameAndMass mapPlanetToPlanetNameAndMassDTO(Planet p){
-        return new PlanetNameAndMass(
-                p.getPlanetName(),
-                p.getPlanetMass()
-        );
+    public static Moon toMoonEntity(MoonCreateDTO dto, Planet planet) {
+        Moon moon = new Moon();
+        moon.setName(dto.getName());
+        moon.setDiameterKm(dto.getDiameterKm());
+        moon.setOrbitalPeriodDays(dto.getOrbitalPeriodDays());
+        moon.setPlanet(planet);
+        return moon;
     }
 }
+

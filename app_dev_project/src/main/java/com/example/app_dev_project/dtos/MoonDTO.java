@@ -1,10 +1,19 @@
 package com.example.app_dev_project.dtos;
 
-public record MoonDTO(
-    int moonId,
-    String name,
-    int radius,
-    int orbitalPeriod,
-    PlanetDTO planet
-) {
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class MoonDTO {
+
+    private Integer moonId;
+    private String name;
+    private Integer diameterKm;
+    private Integer orbitalPeriodDays;
+    private Integer planetId;
+    private String planetName;
 }
+

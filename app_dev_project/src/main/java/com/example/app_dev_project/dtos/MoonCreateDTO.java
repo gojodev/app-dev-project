@@ -1,24 +1,28 @@
 package com.example.app_dev_project.dtos;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public record MoonCreateDTO(
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class MoonCreateDTO {
 
-        @NotBlank(message = "Moon Name is required")
-        @NotEmpty(message = "Moon name cannot be blank")
-        String name,
+    @NotBlank(message = "Moon name is required")
+    @Size(max = 50, message = "Moon name must not exceed 50 characters")
+    private String name;
 
-        @NotBlank(message = "Moon Radius is required")
-        @NotEmpty(message = "Moon Radius cannot be blank")
-        int radius,
+    @NotNull(message = "Diameter is required")
+    private Integer diameterKm;
 
-        @NotBlank(message = "Moon Orbital Period is required")
-        @NotEmpty(message = "Moon Orbital Period cannot be blank")
-        int orbitalPeriod,
+    @NotNull(message = "Orbital period is required")
+    private Integer orbitalPeriodDays;
 
-        @NotBlank(message = "Moon Orbital Period is required")
-        @NotEmpty(message = "Moon Orbital Period cannot be blank")
-        int planetId
-) {
+    @NotNull(message = "Planet ID is required")
+    private Integer planetId;
 }
+

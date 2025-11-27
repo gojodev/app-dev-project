@@ -1,73 +1,84 @@
 package com.example.app_dev_project.services;
 
 import com.example.app_dev_project.dtos.Mappers;
+import com.example.app_dev_project.dtos.PlanetCreateDTO;
 import com.example.app_dev_project.dtos.PlanetDTO;
 import com.example.app_dev_project.dtos.PlanetNameAndMass;
 import com.example.app_dev_project.entities.Planet;
 import com.example.app_dev_project.exceptions.NotFoundException;
 import com.example.app_dev_project.repositories.PlanetRepository;
-import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
-@AllArgsConstructor
+@Transactional
 public class PlanetServiceImpl implements PlanetService {
+
+    @Autowired
     private PlanetRepository planetRepository;
 
     @Override
-    public Planet save(Planet planet) {
-        return planetRepository.save(planet);
+    public PlanetDTO createPlanet(PlanetCreateDTO planetCreateDTO) {
+        Planet planet = Mappers.toPlanetEntity(planetCreateDTO);
+        Planet savedPlanet = planetRepository.save(planet);
+        return Mappers.toPlanetDTO(savedPlanet);
     }
 
     @Override
-    public List<PlanetDTO> findAll() {
-        return planetRepository
-                .findAll()
-                .stream()
-                .map(Mappers::mapPlanetToPlanetDTO)
-                .toList();
+    @Transactional(readOnly = true)
+    public List<PlanetDTO> getAllPlanets() {
+        return planetRepository.findAll().stream()
+                .map(Mappers::toPlanetDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public PlanetDTO findById(int id) {
-        Planet planet = planetRepository
-                .findById(id)
-                .orElseThrow(() -> new NotFoundException("Planet with id " + id + " was not found"));
-        return Mappers.mapPlanetToPlanetDTO(planet);
+    @Transactional(readOnly = true)
+    public PlanetDTO getPlanetById(Integer id) {
+        Planet planet = planetRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Planet not found with id: " + id));
+        return Mappers.toPlanetDTO(planet);
     }
 
     @Override
-    public void updateRadius(int id, int radius) {
-        Planet planet = planetRepository
-                .findById(id)
-                .orElseThrow(() -> new NotFoundException("Planet with id " + id + " was not found"));
-        planet.setPlanetRadius(radius);
-        planetRepository.save(planet);
+    public PlanetDTO updatePlanet(Integer id, PlanetCreateDTO planetCreateDTO) {
+        Planet planet = planetRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Planet not found with id: " + id));
+
+        planet.setName(planetCreateDTO.getName());
+        planet.setType(planetCreateDTO.getType());
+        planet.setRadiusKm(planetCreateDTO.getRadiusKm());
+        planet.setMassKg(planetCreateDTO.getMassKg());
+        planet.setOrbitalPeriodDays(planetCreateDTO.getOrbitalPeriodDays());
+
+        Planet updatedPlanet = planetRepository.save(planet);
+        return Mappers.toPlanetDTO(updatedPlanet);
     }
 
     @Override
-    public void deleteById(int id) {
-        int deleted = planetRepository.deleteById(id);
-        if (deleted == 0) {
-            throw new NotFoundException("Planet with id " + id + " was not found");
+    public void deletePlanet(Integer id) {
+        if (!planetRepository.existsById(id)) {
+            throw new NotFoundException("Planet not found with id: " + id);
         }
+        planetRepository.deleteById(id);
     }
 
     @Override
-    public List<PlanetDTO> findByType(String type) {
-        return planetRepository
-                .findAllByPlanetTypeIgnoreCase(type)
-                .stream()
-                .map(Mappers::mapPlanetToPlanetDTO)
-                .toList();
+    @Transactional(readOnly = true)
+    public List<PlanetDTO> getPlanetsByType(String type) {
+        return planetRepository.findByType(type).stream()
+                .map(Mappers::toPlanetDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public PlanetNameAndMass findNameAndMassById(int id) {
-        return planetRepository
-                .findById(id)
-                .map(Mappers::mapPlanetToPlanetNameAndMassDTO)
-                .orElseThrow(() -> new NotFoundException("Planet with id " + id + " was not found"));
+    @Transactional(readOnly = true)
+    public List<PlanetNameAndMass> getPlanetNamesAndMasses() {
+        return planetRepository.findAllNameAndMass();
     }
 }
+

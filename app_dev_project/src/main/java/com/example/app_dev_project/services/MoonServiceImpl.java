@@ -1,62 +1,76 @@
 package com.example.app_dev_project.services;
 
 import com.example.app_dev_project.dtos.Mappers;
+import com.example.app_dev_project.dtos.MoonCreateDTO;
 import com.example.app_dev_project.dtos.MoonDTO;
 import com.example.app_dev_project.entities.Moon;
+import com.example.app_dev_project.entities.Planet;
 import com.example.app_dev_project.exceptions.NotFoundException;
 import com.example.app_dev_project.repositories.MoonRepository;
-import lombok.AllArgsConstructor;
+import com.example.app_dev_project.repositories.PlanetRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
-@AllArgsConstructor
+@Transactional
 public class MoonServiceImpl implements MoonService {
+
+    @Autowired
     private MoonRepository moonRepository;
 
+    @Autowired
+    private PlanetRepository planetRepository;
+
     @Override
-    public Moon save(Moon moon) {
-        return moonRepository.save(moon);
+    public MoonDTO createMoon(MoonCreateDTO moonCreateDTO) {
+        Planet planet = planetRepository.findById(moonCreateDTO.getPlanetId())
+                .orElseThrow(() -> new NotFoundException("Planet not found with id: " + moonCreateDTO.getPlanetId()));
+
+        Moon moon = Mappers.toMoonEntity(moonCreateDTO, planet);
+        Moon savedMoon = moonRepository.save(moon);
+        return Mappers.toMoonDTO(savedMoon);
     }
 
     @Override
-    public List<MoonDTO> findAll() {
-        return moonRepository
-                .findAll()
-                .stream()
-                .map(Mappers::mapMoonToMoonDTO)
-                .toList();
+    @Transactional(readOnly = true)
+    public List<MoonDTO> getAllMoons() {
+        return moonRepository.findAll().stream()
+                .map(Mappers::toMoonDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public MoonDTO findById(int id) {
-        Moon moon = moonRepository
-                .findById(id)
-                .orElseThrow(() -> new NotFoundException("Moon with id " + id + " was not found"));
-        return Mappers.mapMoonToMoonDTO(moon);
+    @Transactional(readOnly = true)
+    public MoonDTO getMoonById(Integer id) {
+        Moon moon = moonRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Moon not found with id: " + id));
+        return Mappers.toMoonDTO(moon);
     }
 
     @Override
-    public void deleteById(int id) {
-        int deleted = moonRepository.deleteById(id);
-        if (deleted == 0) {
-            throw new NotFoundException("Moon with id " + id + " was not found");
+    public void deleteMoon(Integer id) {
+        if (!moonRepository.existsById(id)) {
+            throw new NotFoundException("Moon not found with id: " + id);
         }
+        moonRepository.deleteById(id);
     }
 
     @Override
-    public List<MoonDTO> findAllByPlanetName(String name) {
-        return moonRepository
-                .findByPlanet_PlanetNameIgnoreCase(name)
-                .stream()
-                .map(Mappers::mapMoonToMoonDTO)
-                .toList();
+    @Transactional(readOnly = true)
+    public List<MoonDTO> getMoonsByPlanetName(String planetName) {
+        return moonRepository.findByPlanetName(planetName).stream()
+                .map(Mappers::toMoonDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public int countByPlanetName(String name) {
-        return moonRepository.findByPlanet_PlanetNameIgnoreCase(name).size();
+    @Transactional(readOnly = true)
+    public Long countMoonsByPlanetId(Integer planetId) {
+        return moonRepository.countByPlanetId(planetId);
     }
-
-
 }
+

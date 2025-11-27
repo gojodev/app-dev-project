@@ -1,0 +1,15 @@
+type Query {
+}
+    enabled: Boolean!
+    role: String!
+    username: String!
+    id: ID!
+type User {
+
+}
+    createUser(username: String!, password: String!, role: String!): User
+type Mutation {
+
+}
+    findUserById(id: ID!): User
+

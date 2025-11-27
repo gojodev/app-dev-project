@@ -1,7 +1,14 @@
 package com.example.app_dev_project.dtos;
 
-public record PlanetNameAndMass(
-        String name,
-        int mass
-) {
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class PlanetNameAndMass {
+    private String name;
+    private Integer massKg;
 }
+
