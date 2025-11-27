@@ -1,4 +1,4 @@
-package com.example.app_dev_project.security;
+package com.example.app_dev_project.services;
 
 import com.example.app_dev_project.entities.User;
 import com.example.app_dev_project.repositories.UserRepository;
@@ -15,7 +15,7 @@ import java.util.Collections;
 
 @Service
 @AllArgsConstructor
-public class CustomUserDetailsService implements UserDetailsService {
+public class LoadUserDetailsServiceImpl implements UserDetailsService {
 
     private UserRepository userRepository;
 
