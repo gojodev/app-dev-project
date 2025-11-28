@@ -3,15 +3,10 @@ package com.example.app_dev_project.controller;
 import com.example.app_dev_project.dtos.*;
 import com.example.app_dev_project.entities.Moon;
 import com.example.app_dev_project.entities.Planet;
-import com.example.app_dev_project.entities.User;
 import com.example.app_dev_project.services.MoonService;
 import com.example.app_dev_project.services.PlanetService;
-import com.example.app_dev_project.services.UserService;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
-import org.springframework.graphql.data.method.annotation.Argument;
-import org.springframework.graphql.data.method.annotation.MutationMapping;
-import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
@@ -24,7 +19,6 @@ import java.util.List;
 public class RestControls {
         private MoonService moonService;
         private PlanetService planetService;
-        private UserService userService;
 
         @PostMapping("/moons/create")
         @ResponseStatus(HttpStatus.CREATED)
@@ -109,19 +103,5 @@ public class RestControls {
         PlanetNameAndMass findPlanetNameAndMassById(@PathVariable int id) {
             return planetService.findNameAndMassById(id);
         }
-
-        @QueryMapping
-        UserDTO findUserById(@Argument long id) {
-            return userService.findById(id);
-        }
-
-        @MutationMapping
-        UserDTO saveUser(@Valid @Argument("user") UserDTO userDTO) {
-            User user = Mappers.mapUserDtoToUser(userDTO);
-            user = userService.save(user);
-            return Mappers.mapUserToUserDTO(user);
-        }
-
-
 
 }
