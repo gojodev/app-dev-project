@@ -23,6 +23,11 @@ public class SecurityConfig {
     private LoadUserDetailsServiceImpl userDetailsService;
 
     @Bean
+    BCryptPasswordEncoder bCryptPasswordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)

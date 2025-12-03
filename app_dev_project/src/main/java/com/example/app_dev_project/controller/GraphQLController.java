@@ -10,11 +10,14 @@ import lombok.AllArgsConstructor;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Controller;
 
 @Controller
 @AllArgsConstructor
 public class GraphQLController {
+    BCryptPasswordEncoder bCryptPasswordEncoder;
+
     public final UserRepository userRepository;
     // You said I could use this instead of a dedicated class (time)
 
@@ -28,6 +31,7 @@ public class GraphQLController {
     @MutationMapping
     UserDTO saveUser(@Valid @Argument("user") UserDTO userDTO){
         User user = Mappers.mapUserDtoToUser(userDTO);
+        user.setPassword(bCryptPasswordEncoder.encode(userDTO.password()));
         user = userRepository.save(user);
         return Mappers.mapUserToUserDTO(user);
     }
