@@ -17,7 +17,7 @@ import java.util.Map;
 @RequestMapping("/verify")
 @AllArgsConstructor
 @Validated
-public class VerifyController {
+public class VerifyController { //do we need this?
 
     private UserRepository userRepository;
     private PasswordEncoder passwordEncoder;

@@ -22,7 +22,7 @@ public class RestControls {
 
         @PostMapping("/moons/create")
         @ResponseStatus(HttpStatus.CREATED)
-        MoonDTO createMoon( @RequestBody MoonCreateDTO moonDTO){
+        MoonDTO createMoon(@Valid @RequestBody MoonCreateDTO moonDTO){
             PlanetDTO planetDTO = planetService.findById(moonDTO.planetId());
             Planet planet = Mappers.mapPlanetDtoToPlanet(planetDTO);
             Moon newMoon = Mappers.mapMoonCreateDTOtoMoon(moonDTO,planet);
