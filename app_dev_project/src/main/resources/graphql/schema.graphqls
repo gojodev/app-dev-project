@@ -1,0 +1,28 @@
+type Query {
+    findPlanetById(id: ID!): Planet
+    findAllPlanets: [Planet!]!
+    findUserById(id: ID!): User
+}
+
+type Mutation {
+    createPlanet(name: String!, type: String!, radiusKm: Float!, massKg: Float!, orbitalPeriodDays: Float!): Planet!
+    createUser(username: String!, password: String!, role: String!): User!
+}
+
+type Planet {
+    planetId: ID!
+    name: String!
+    type: String!
+    radiusKm: Float!
+    massKg: Float!
+    orbitalPeriodDays: Float!
+}
+
+type User {
+    userId: ID!
+    username: String!
+    role: String!
+    enabled: Boolean!
+    createdAt: String
+    updatedAt: String
+}
